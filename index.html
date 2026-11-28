@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GURBAN EMPIRE — Global B2B Marketplace</title>
+<style>
+:root{--gold:#d9b77b;--bg:#080808;--panel:#141414;--muted:#aaa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 6%;border-bottom:1px solid #29231a;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--gold);font-weight:bold;letter-spacing:2px}
+.logo img{width:48px;height:48px;object-fit:contain}
+select,button,input{font:inherit}
+select{background:#171717;color:white;border:1px solid #8b7046;padding:10px;border-radius:8px}
+.hero{text-align:center;padding:65px 20px 55px;background:radial-gradient(ellipse at top,#302516 0%,#080808 65%)}
+.hero h1{font-size:clamp(34px,7vw,66px);margin:12px 0;color:var(--gold)}
+.hero p{font-size:18px;color:#ddd;max-width:650px;margin:18px auto;line-height:1.6}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{padding:15px 23px;border-radius:8px;border:1px solid var(--gold);background:var(--gold);color:#090909;font-weight:bold;cursor:pointer}
+.btn.secondary{background:transparent;color:var(--gold)}
+section{padding:45px 6%;max-width:1100px;margin:auto}
+h2{text-align:center;color:var(--gold);font-size:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px}
+.card{background:var(--panel);border:1px solid #3b3020;border-radius:14px;padding:25px;text-align:center}
+.card h3{color:var(--gold)}
+.card p{color:#bbb;line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.step{padding:20px;border-left:2px solid var(--gold);background:#111}
+footer{text-align:center;padding:30px;color:#999;border-top:1px solid #29231a}
+.modal{display:none;position:fixed;inset:0;background:#000d;align-items:center;justify-content:center;padding:18px;z-index:5}
+.modal-box{background:#171717;border:1px solid var(--gold);border-radius:14px;padding:25px;width:100%;max-width:440px}
+.modal-box input{width:100%;padding:13px;margin:8px 0 14px;background:#090909;border:1px solid #555;border-radius:7px;color:white}
+.modal-box label{color:#ddd}
+.close{float:right;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+.note{font-size:12px;color:#aaa;line-height:1.5}
+@media(max-width:500px){header{padding:12px}.logo{font-size:12px;letter-spacing:1px}.logo img{width:38px;height:38px}.hero{padding-top:45px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">
+  <img src="63DDFDF0-E184-4036-A1DA-22986692DEE7.png" alt="GURBAN EMPIRE">
+  <span>GURBAN EMPIRE</span>
+ </div>
+ <select id="language" onchange="setLang(this.value)" aria-label="Language">
+  <option value="en">English</option>
+  <option value="ru">Русский</option>
+  <option value="uz">O‘zbekcha</option>
+  <option value="ar">العربية</option>
+  <option value="tr">Türkçe</option>
+ </select>
+</header>
+
+<main>
+<div class="hero">
+ <p id="eyebrow">YOUR GLOBAL BUSINESS CONNECTION</p>
+ <h1>GLOBAL B2B MARKETPLACE</h1>
+ <p id="intro">Find trusted suppliers, discover products and connect with buyers around the world — all in one place.</p>
+ <div class="actions">
+  <button class="btn" onclick="openForm('buyer')" id="buyerBtn">I'm a Buyer</button>
+  <button class="btn secondary" onclick="openForm('supplier')" id="supplierBtn">I'm a Supplier</button>
+ </div>
+ <p id="freeText">Simple registration. Global opportunities.</p>
+</div>
+
+<section>
+ <h2 id="whyTitle">One platform. Global opportunities.</h2>
+ <div class="cards">
+  <div class="card"><h3 id="c1t">Find Suppliers</h3><p id="c1">Discover manufacturers, wholesalers and distributors worldwide.</p></div>
+  <div class="card"><h3 id="c2t">Find Buyers</h3><p id="c2">Present your company and products to international buyers.</p></div>
+  <div class="card"><h3 id="c3t">Direct Connections</h3><p id="c3">Send business requests and receive offers directly.</p></div>
+ </div>
+</section>
+
+<section>
+ <h2 id="howTitle">How it works</h2>
+ <div class="steps">
+  <div class="step"><b>01</b><p id="s1">Create your free account</p></div>
+  <div class="step"><b>02</b><p id="s2">Add your company information</p></div>
+  <div class="step"><b>03</b><p id="s3">Find partners or publish products</p></div>
+  <div class="step"><b>04</b><p id="s4">Connect and negotiate directly</p></div>
+ </div>
+</section>
+
+<section style="text-align:center">
+ <h2 id="joinTitle">Start your global business journey</h2>
+ <p id="joinText" style="color:#bbb">Join the GURBAN EMPIRE business network.</p>
+ <button class="btn" onclick="openForm('buyer')" id="joinBtn">Create an account</button>
+</section>
+</main>
+
+<footer>© 2026 GURBAN EMPIRE INTERNATIONAL GROUP</footer>
+
+<div class="modal" id="modal">
+ <div class="modal-box">
+  <button class="close" onclick="closeForm()">×</button>
+  <h2 id="formTitle">Create your account</h2>
+  <form onsubmit="demoSubmit(event)">
+   <label id="nameLabel">Full name</label>
+   <input required id="name" placeholder="Your name">
+   <label id="emailLabel">Business email</label>
+   <input required type="email" placeholder="name@company.com">
+   <label id="companyLabel">Company name</label>
+   <input required placeholder="Your company">
+   <label id="countryLabel">Country</label>
+   <input required placeholder="Your country">
+   <button class="btn" style="width:100%;margin-top:12px" id="submitBtn">Continue</button>
+   <p class="note" id="demoNote">Demo form only. Account creation will be connected to a secure registration system in a later development step.</p>
+  </form>
+ </div>
+</div>
+
+<script>
+let role='buyer';
+const translations={
+en:{eyebrow:'YOUR GLOBAL BUSINESS CONNECTION',intro:'Find trusted suppliers, discover products and connect with buyers around the world — all in one place.',buyer:"I'm a Buyer",supplier:"I'm a Supplier",free:'Simple registration. Global opportunities.',why:'One platform. Global opportunities.',c1t:'Find Suppliers',c1:'Discover manufacturers, wholesalers and distributors worldwide.',c2t:'Find Buyers',c2:'Present your company and products to international buyers.',c3t:'Direct Connections',c3:'Send business requests and receive offers directly.',how:'How it works',s1:'Create your free account',s2:'Add your company information',s3:'Find partners or publish products',s4:'Connect and negotiate directly',join:'Start your global business journey',joinText:'Join the GURBAN EMPIRE business network.',joinBtn:'Create an account',form:'Create your account',name:'Full name',email:'Business email',company:'Company name',country:'Country',submit:'Continue',note:'Demo form only. Account creation will be connected to a secure registration system in a later development step.'},
+ru:{eyebrow:'ВАШ ГЛОБАЛЬНЫЙ БИЗНЕС-КОНТАКТ',intro:'Находите поставщиков, изучайте товары и устанавливайте связи с покупателями по всему миру — на одной платформе.',buyer:'Я покупатель',supplier:'Я поставщик',free:'Простая регистрация. Глобальные возможности.',why:'Одна платформа. Глобальные возможности.',c1t:'Найти поставщиков',c1:'Открывайте производителей, оптовиков и дистрибьюторов по всему миру.',c2t:'Найти покупателей',c2:'Представляйте свою компанию и товары международным покупателям.',c3t:'Прямые контакты',c3:'Отправляйте запросы и получайте предложения напрямую.',how:'Как это работает',s1:'Создайте бесплатный аккаунт',s2:'Добавьте информацию о компании',s3:'Найдите партнёров или разместите товары',s4:'Общайтесь и договаривайтесь напрямую',join:'Начните международное развитие бизнеса',joinText:'Присоединяйтесь к деловой сети GURBAN EMPIRE.',joinBtn:'Создать аккаунт',form:'Создать аккаунт',name:'Полное имя',email:'Рабочая почта',company:'Название компании',country:'Страна',submit:'Продолжить',note:'Это демонстрационная форма. Подключение защищённой регистрации будет выполнено на следующем этапе.'},
+uz:{eyebrow:'SIZNING GLOBAL BIZNES HAMKORINGIZ',intro:'Ishonchli yetkazib beruvchilarni toping, mahsulotlarni kashf eting va dunyo bo‘ylab xaridorlar bilan bog‘laning.',buyer:'Men xaridorman',supplier:'Men yetkazib beruvchiman',free:'Oddiy ro‘yxatdan o‘tish. Global imkoniyatlar.',why:'Bitta platforma. Global imkoniyatlar.',c1t:'Yetkazib beruvchilar',c1:'Dunyo bo‘ylab ishlab chiqaruvchilar va ulgurji sotuvchilarni toping.',c2t:'Xaridorlarni toping',c2:'Kompaniyangiz va mahsulotlaringizni xalqaro xaridorlarga taqdim eting.',c3t:'To‘g‘ridan-to‘g‘ri aloqa',c3:'Biznes so‘rovlarini yuboring va takliflarni bevosita oling.',how:'Bu qanday ishlaydi',s1:'Bepul hisob yarating',s2:'Kompaniya ma’lumotlarini kiriting',s3:'Hamkorlarni toping yoki mahsulot joylang',s4:'Bevosita bog‘laning va muzokara qiling',join:'Global biznes safaringizni boshlang',joinText:'GURBAN EMPIRE biznes tarmog‘iga qo‘shiling.',joinBtn:'Hisob yaratish',form:'Hisob yaratish',name:'To‘liq ism',email:'Ish elektron pochtasi',company:'Kompaniya nomi',country:'Davlat',submit:'Davom etish',note:'Bu demo forma. Himoyalangan ro‘yxatdan o‘tish keyingi bosqichda ulanadi.'},
+tr:{eyebrow:'KÜRESEL İŞ BAĞLANTINIZ',intro:'Güvenilir tedarikçiler bulun, ürünleri keşfedin ve dünyanın her yerinden alıcılarla bağlantı kurun.',buyer:'Alıcıyım',supplier:'Tedarikçiyim',free:'Kolay kayıt. Küresel fırsatlar.',why:'Tek platform. Küresel fırsatlar.',c1t:'Tedarikçi Bul',c1:'Dünya çapındaki üreticileri ve toptancıları keşfedin.',c2t:'Alıcı Bul',c2:'Şirketinizi ve ürünlerinizi uluslararası alıcılara tanıtın.',c3t:'Doğrudan Bağlantı',c3:'İş talepleri gönderin ve teklifleri doğrudan alın.',how:'Nasıl çalışır',s1:'Ücretsiz hesap oluşturun',s2:'Şirket bilgilerinizi ekleyin',s3:'Ortak bulun veya ürün yayınlayın',s4:'Doğrudan iletişim kurun',join:'Küresel iş yolculuğunuza başlayın',joinText:'GURBAN EMPIRE iş ağına katılın.',joinBtn:'Hesap oluştur',form:'Hesabınızı oluşturun',name:'Ad soyad',email:'İş e-postası',company:'Şirket adı',country:'Ülke',submit:'Devam et',note:'Bu bir demo formudur. Güvenli kayıt sistemi sonraki aşamada bağlanacaktır.'},
+ar:{eyebrow:'شريكك التجاري العالمي',intro:'اعثر على الموردين واكتشف المنتجات وتواصل مع المشترين حول العالم من منصة واحدة.',buyer:'أنا مشتري',supplier:'أنا مورد',free:'تسجيل سهل. فرص عالمية.',why:'منصة واحدة. فرص عالمية.',c1t:'ابحث عن الموردين',c1:'اكتشف المصنعين وتجار الجملة حول العالم.',c2t:'ابحث عن المشترين',c2:'اعرض شركتك ومنتجاتك على المشترين الدوليين.',c3t:'تواصل مباشر',c3:'أرسل طلبات الأعمال واستقبل العروض مباشرة.',how:'كيف تعمل المنصة',s1:'أنشئ حسابك المجاني',s2:'أضف معلومات شركتك',s3:'ابحث عن شركاء أو انشر المنتجات',s4:'تواصل وتفاوض مباشرة',join:'ابدأ رحلتك التجارية العالمية',joinText:'انضم إلى شبكة GURBAN EMPIRE.',joinBtn:'إنشاء حساب',form:'إنشاء حسابك',name:'الاسم الكامل',email:'البريد الإلكتروني للعمل',company:'اسم الشركة',country:'الدولة',submit:'متابعة',note:'هذا نموذج تجريبي. سيتم ربط التسجيل الآمن في مرحلة لاحقة.'}
+};
+function setLang(lang){
+ const t=translations[lang]||translations.en;
+ const map={eyebrow:'eyebrow',intro:'intro',buyer:'buyerBtn',supplier:'supplierBtn',free:'freeText',why:'whyTitle',c1t:'c1t',c1:'c1',c2t:'c2t',c2:'c2',c3t:'c3t',c3:'c3',how:'howTitle',s1:'s1',s2:'s2',s3:'s3',s4:'s4',join:'joinTitle',joinText:'joinText',joinBtn:'joinBtn',form:'formTitle',name:'nameLabel',email:'emailLabel',company:'companyLabel',country:'countryLabel',submit:'submitBtn',note:'demoNote'};
+ Object.keys(map).forEach(k=>document.getElementById(map[k]).textContent=t[k]);
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+}
+function openForm(r){role=r;document.getElementById('modal').style.display='flex';}
+function closeForm(){document.getElementById('modal').style.display='none';}
+function demoSubmit(e){e.preventDefault();alert('Thank you! This is a design preview. Secure registration is not connected yet.');}
+setLang('en');
+</script>
+</body>
+</html>
